@@ -1,4 +1,4 @@
-import { spawn } from 'node:child_process';
+const { spawn } = require('node:child_process');
 
 const processes = [
   { name: 'server', cmd: 'npm', args: ['run', 'dev', '--prefix', 'server'] },
