@@ -1,12 +1,12 @@
 const { spawn } = require('node:child_process');
 
 const processes = [
-  { name: 'server', cmd: 'npm', args: ['run', 'dev', '--prefix', 'server'] },
-  { name: 'client', cmd: 'npm', args: ['run', 'dev', '--prefix', 'client'] },
+  { name: 'server', command: 'npm run dev --prefix server' },
+  { name: 'client', command: 'npm run dev --prefix client' },
 ];
 
-const children = processes.map(({ name, cmd, args }) => {
-  const child = spawn(cmd, args, { stdio: 'inherit', shell: true });
+const children = processes.map(({ name, command }) => {
+  const child = spawn(command, { stdio: 'inherit', shell: true });
   child.on('exit', (code) => {
     if (code && code !== 0) {
       console.error(`[${name}] exited with code ${code}`);
